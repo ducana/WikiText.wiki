@@ -1,16 +1,20 @@
-Best Practices for Executable Testcase Development
+Best Practices for Testsuite Development
 
-This wiki will describe the various aspects of testcase development and testing to produce a testsuite for IVCT.
+# Testsuite Development
 
-# Testcase Development
+This wiki describes the various aspects of testcase development and testing to produce a testsuite for IVCT.
 
 ## Inheritance
 
-An IVCT testcase extends AbstractTestCase which provides the framework for the testcase. The AbstractTestCase forces the testcase writer to decide which testcase code belongs in the preamble, testbody or postamble sections. The testcase writer should try to only have the code in the testbody which is applicable to the test purpose: in this way a FAILED verdict applies to the testpurpose and not to any other problem. If an error occurs in the preamble or postamble, the verdict shall be INCONCLUSIVE. The AbstractTestCase also provides the method to update the percentage completed, which lets the testsystem operator see how far the testcase has advanced and judge how long it may still run.
+An IVCT testcase extends the AbstractTestCase class which provides the framework for the testcase. The AbstractTestCase class forces the testcase writer to decide which testcase code belongs in the preamble, testbody or postamble sections. The testcase writer should try to only have the code in the testbody which is applicable to the test purpose: in this way a FAILED verdict applies to the testpurpose and not to any other problem. If an error occurs in the preamble or postamble, the verdict shall be INCONCLUSIVE. The AbstractTestCase class also provides the method to update the percentage completed, which lets the testsystem operator see how far the testcase has advanced and judge how long it may still run.
+
+## Testsuite Libaray
+
+A testcase generally needs a specific set of support methods to perform either complex sequences of teststeps, or complex test logic or other code which is used in more than one testcase. The parsing the the TcParam.json value is also done in this library.
 
 ## Logging
 The Logback logging framework is used to perform testcase logging. The testsystem provides the functionality of dynamically setting the logging level.
-The testcase writer should provide the test purpose and operating instructions for the test system operator. These texts will be logged in the testcase log and form part of the testcase report.
+The testcase writer shall provide the test purpose and operating instructions for the test system operator. These texts will be logged in the testcase log and form part of the testcase report.
 The IVCT IVCT_LoggingFederateAmbassador and IVCT_RTIambassador classes are be used for any RTI calls. These classes encapsulate the RTI calls and perform logging of the parameters used in each call.
 The testcase should display its progess as an estimated percentage of expected running time.
 
